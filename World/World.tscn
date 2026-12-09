@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://sccfa76kdpp0"]
 
 [ext_resource type="Script" uid="uid://dlemujcu207s7" path="res://World/world.gd" id="1_folwd"]
+[ext_resource type="Texture2D" uid="uid://dumdatu2206b7" path="res://World/Assets/FirstMap.png" id="2_il6x7"]
 
-[node name="World" type="Node2D" unique_id=1044887641]
+[node name="Sprite2D" type="Sprite2D" unique_id=650825636]
+texture = ExtResource("2_il6x7")
+centered = false
 script = ExtResource("1_folwd")

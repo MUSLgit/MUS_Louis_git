@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dh1q4avpcd3jr"]
+
+[ext_resource type="Script" uid="uid://cmc32hn5y7ck2" path="res://Hydrant/hydrant.gd" id="1_1hr3h"]
+
+[node name="Hydrant" type="Node2D" unique_id=706098594]
+script = ExtResource("1_1hr3h")
