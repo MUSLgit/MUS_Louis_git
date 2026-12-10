@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dlemujcu207s7" path="res://World/world.gd" id="1_folwd"]
 [ext_resource type="Texture2D" uid="uid://dumdatu2206b7" path="res://World/Assets/FirstMap.png" id="2_il6x7"]
+[ext_resource type="PackedScene" uid="uid://c0c2sev1kitod" path="res://Character/Character.tscn" id="3_mlekv"]
 
 [node name="Sprite2D" type="Sprite2D" unique_id=650825636]
 texture = ExtResource("2_il6x7")
 centered = false
 script = ExtResource("1_folwd")
+
+[node name="Area2D" parent="." unique_id=1304651971 instance=ExtResource("3_mlekv")]
+position = Vector2(296, 331)
