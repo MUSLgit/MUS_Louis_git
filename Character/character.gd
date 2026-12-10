@@ -1,9 +1,12 @@
 extends Area2D
 class_name Character
 
-var move_target:=global_position
+var move_target:Vector2 :
+	set(value):
+		move_target = Vector2(clampf(value.x,30,1125),clampf(value.y,80,600))
+		
+var speed:=300.0
 
-var speed:=75.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
