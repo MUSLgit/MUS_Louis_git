@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://c0c2sev1kitod"]
 
 [ext_resource type="Script" uid="uid://b0m4trcr42ful" path="res://Character/character.gd" id="1_vx5l7"]
+[ext_resource type="Texture2D" uid="uid://byy5uujpleldc" path="res://Character/Assets/FireFighterFront.png" id="2_ptld2"]
 
-[node name="Character" type="Node2D" unique_id=1733609663]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vbi5m"]
+radius = 25.0
+height = 58.0
+
+[node name="Area2D" type="Area2D" unique_id=1304651971]
 script = ExtResource("1_vx5l7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2128540426]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_ptld2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1404650426]
+shape = SubResource("CapsuleShape2D_vbi5m")
