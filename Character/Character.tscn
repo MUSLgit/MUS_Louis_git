@@ -10,9 +10,9 @@ height = 58.0
 [node name="Area2D" type="Area2D" unique_id=1304651971]
 script = ExtResource("1_vx5l7")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1404650426]
+shape = SubResource("CapsuleShape2D_vbi5m")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2128540426]
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_ptld2")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1404650426]
-shape = SubResource("CapsuleShape2D_vbi5m")
