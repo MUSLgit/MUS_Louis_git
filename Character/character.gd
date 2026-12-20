@@ -7,15 +7,18 @@ class_name Character
 @export var fire_fighter_left: CompressedTexture2D
 @export var fire_fighter_right: CompressedTexture2D
 
-#enum direction {left,right,up,down}
+
 var max_speed:=300.0
 var min_speed:=100.0
+var hose: Line2D = null
+var hydrant_linkable : Hydrant = null
+var hydrant_linked:= false
+
 
 var move_target:Vector2 :
 	set(value):
 		move_target = Vector2(clampf(value.x,30,1125),clampf(value.y,80,600))
 		change_direction_texture(move_target)
-		
 var speed:=300.0:
 	set(value):
 		speed = min(min_speed+value,max_speed)
@@ -28,10 +31,16 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	#Movement in _process on purpose (dynamic change ip keep pressing)
 	if Input.is_action_pressed('Move'):
 		move_target =  get_global_mouse_position()
-	speed = (move_target-global_position).length()
+	speed = (move_target-global_position).length() #to-do :  clamp & lerp & check if to close to avoid unused math?
 	global_position = global_position.move_toward(move_target,speed*delta)
+	if hose:
+		hose.set_point_position(1,global_position)
+
+	
 
 	
 func change_direction_texture(target:Vector2):
@@ -51,3 +60,27 @@ func change_direction_texture(target:Vector2):
 
 func hydrant_overlap(hydrant:Hydrant,can_connect:bool):
 	print('hydrant overlap : '+str(can_connect))
+	if can_connect:
+		hydrant_linkable = hydrant
+	else: 
+		hydrant_linkable = null
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("OnOffAttach"):
+		hydrant_linker()
+		
+		
+func hydrant_linker():
+	print('hydrant linker')
+	if hydrant_linkable:
+		print('hydrant linkable')
+		if not hydrant_linked:
+			print('hydrant linked')
+			hose = Line2D.new()
+			hose.width = 5.0
+			hose.add_point(hydrant_linkable.global_position)
+			hose.add_point(global_position)
+			hose.top_level = true
+			add_child(hose)
+			
+			

@@ -13,6 +13,7 @@ texture = ExtResource("2_il6x7")
 centered = false
 
 [node name="Character" parent="." unique_id=1304651971 instance=ExtResource("3_mlekv")]
+top_level = true
 position = Vector2(296, 331)
 fire_fighter_front = ExtResource("3_04mge")
 fire_fighter_back = ExtResource("4_eue43")
