@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bp6ndddu6dlww" path="res://Character/Assets/FireFighterBack.png" id="4_eue43"]
 [ext_resource type="Texture2D" uid="uid://c1eoh4upoe283" path="res://Character/Assets/FireFighterLeft.png" id="5_cf1t6"]
 [ext_resource type="Texture2D" uid="uid://c651ig4n4tmia" path="res://Character/Assets/FireFighterRight.png" id="6_4sj48"]
+[ext_resource type="PackedScene" uid="uid://dh1q4avpcd3jr" path="res://Hydrant/Hydrant.tscn" id="7_eue43"]
 
 [node name="Sprite2D" type="Sprite2D" unique_id=650825636]
 texture = ExtResource("2_il6x7")
@@ -17,3 +18,9 @@ fire_fighter_front = ExtResource("3_04mge")
 fire_fighter_back = ExtResource("4_eue43")
 fire_fighter_left = ExtResource("5_cf1t6")
 fire_fighter_right = ExtResource("6_4sj48")
+
+[node name="Hydrant1" parent="." unique_id=1350008463 instance=ExtResource("7_eue43")]
+position = Vector2(277, 211)
+
+[node name="Hydrant2" parent="." unique_id=1558473474 instance=ExtResource("7_eue43")]
+position = Vector2(938, 278)
