@@ -6,8 +6,8 @@ var has_water:= true #for later to add water grid & vlv
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	area_entered.connect(area_start_overlap)
-	area_exited.connect(area_start_overlap)
+	area_entered.connect(area_start_overlap) # Resarsh : Bind can add an argument
+	area_exited.connect(area_stop_overlap)
 	
 
 

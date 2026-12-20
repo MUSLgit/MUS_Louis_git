@@ -23,8 +23,8 @@ var speed:=300.0:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	for hydrant in get_tree().get_nodes_in_group("Hydrants"):
+		hydrant.character_in_range.connect(hydrant_overlap)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -48,3 +48,6 @@ func change_direction_texture(target:Vector2):
 				sprite_2d.texture = fire_fighter_right
 			else:
 				sprite_2d.texture = fire_fighter_left
+
+func hydrant_overlap(hydrant:Hydrant,can_connect:bool):
+	print('hydrant overlap : '+str(can_connect))
