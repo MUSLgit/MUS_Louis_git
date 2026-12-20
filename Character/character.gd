@@ -12,7 +12,7 @@ var max_speed:=300.0
 var min_speed:=100.0
 var hose: Line2D = null
 var hydrant_linkable : Hydrant = null
-var hydrant_linked:= false
+
 
 
 var move_target:Vector2 :
@@ -28,6 +28,7 @@ var speed:=300.0:
 func _ready() -> void:
 	for hydrant in get_tree().get_nodes_in_group("Hydrants"):
 		hydrant.character_in_range.connect(hydrant_overlap)
+	sprite_2d.z_index = 1
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -60,7 +61,7 @@ func change_direction_texture(target:Vector2):
 
 func hydrant_overlap(hydrant:Hydrant,can_connect:bool):
 	print('hydrant overlap : '+str(can_connect))
-	if can_connect:
+	if can_connect && not hydrant_linkable:
 		hydrant_linkable = hydrant
 	else: 
 		hydrant_linkable = null
@@ -69,18 +70,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("OnOffAttach"):
 		hydrant_linker()
 		
-		
 func hydrant_linker():
-	print('hydrant linker')
 	if hydrant_linkable:
-		print('hydrant linkable')
-		if not hydrant_linked:
-			print('hydrant linked')
-			hose = Line2D.new()
-			hose.width = 5.0
-			hose.add_point(hydrant_linkable.global_position)
-			hose.add_point(global_position)
-			hose.top_level = true
-			add_child(hose)
-			
-			
+		if not hose:
+			create_hose(hydrant_linkable.global_position,global_position)
+		elif hose.get_point_position(0)==hydrant_linkable.global_position:
+			#hose.queue_free()
+			hose.free()
+			hose = null
+		else :
+			return
+		
+func create_hose(hydrant_position,character_position):
+	hose = Line2D.new()
+	hose.width = 5.0
+	hose.add_point(hydrant_position)
+	hose.add_point(character_position)
+	hose.top_level = true
+	#hose.z_index = 0
+	
+	add_child(hose)
+	
