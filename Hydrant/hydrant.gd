@@ -3,6 +3,9 @@ class_name Hydrant
 
 signal character_in_range(hydrant: Hydrant,can_connect: bool)
 var has_water:= true #for later to add water grid & vlv
+@export var radius:float =200.0
+@export var pressure:float =80.0
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

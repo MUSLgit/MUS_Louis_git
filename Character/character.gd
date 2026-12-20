@@ -12,13 +12,22 @@ var max_speed:=300.0
 var min_speed:=100.0
 var hose: Line2D = null
 var hydrant_linkable : Hydrant = null
+var hydrant_linked : Hydrant = null
 
 
 
 var move_target:Vector2 :
 	set(value):
-		move_target = Vector2(clampf(value.x,30,1125),clampf(value.y,80,600))
+		var target:= Vector2(clampf(value.x,30,1125),clampf(value.y,80,600))
+		if hose:
+			var offset:Vector2 = target - hydrant_linked.global_position #Vector from hyrdant to click clamped
+			target = hydrant_linked.global_position + offset.limit_length(hydrant_linked.radius) #limit length = min for vector => hydrant + min(distance between target & hydrant,end of circle)
+		
+		move_target = target
 		change_direction_texture(move_target)
+		
+		
+		
 var speed:=300.0:
 	set(value):
 		speed = min(min_speed+value,max_speed)
@@ -72,12 +81,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 func hydrant_linker():
 	if hydrant_linkable:
+		hydrant_linked = hydrant_linkable
 		if not hose:
-			create_hose(hydrant_linkable.global_position,global_position)
-		elif hose.get_point_position(0)==hydrant_linkable.global_position:
+			create_hose(hydrant_linked.global_position,global_position)
+		elif hose.get_point_position(0)==hydrant_linked.global_position:
 			#hose.queue_free()
 			hose.free()
 			hose = null
+			hydrant_linked = null
 		else :
 			return
 		
@@ -86,6 +97,7 @@ func create_hose(hydrant_position,character_position):
 	hose.width = 5.0
 	hose.add_point(hydrant_position)
 	hose.add_point(character_position)
+	hose.default_color = Color.DARK_KHAKI
 	hose.top_level = true
 	#hose.z_index = 0
 	
