@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bdbmb8kp484qe"]
+
+[ext_resource type="Script" uid="uid://svgj1g4wpdig" path="res://WaterStream/water_stream.gd" id="1_4jf8j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 31.016125
+
+[sub_resource type="Gradient" id="Gradient_wgjdi"]
+offsets = PackedFloat32Array(0.060240965, 0.15060242, 0.27710843, 0.36144578, 0.45180723, 0.5301205, 0.6987952)
+colors = PackedColorArray(0, 0.34509805, 0.627451, 1, 0, 0.49411765, 0.88235295, 1, 0, 0.34509805, 0.627451, 1, 4.1392446e-05, 0.49352127, 0.88060856, 1, 0, 0.34509805, 0.627451, 1, 0, 0.49411765, 0.88235295, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yf5fn"]
+gradient = SubResource("Gradient_wgjdi")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_rsbjp"]
+colors = PackedColorArray(0, 0.49411765, 0.88235295, 1, 0, 0.34509805, 0.627451, 1)
+
+[node name="Area2D" type="Area2D" unique_id=1007577068]
+script = ExtResource("1_4jf8j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2141226415]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=193363804]
+texture = SubResource("GradientTexture2D_yf5fn")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=2080370443]
+points = PackedVector2Array(0, 0, 4, 0)
+width = 3.5
+default_color = Color(0, 0.36078432, 0.5372549, 1)
+gradient = SubResource("Gradient_rsbjp")

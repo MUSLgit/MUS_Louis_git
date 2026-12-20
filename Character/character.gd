@@ -6,6 +6,7 @@ class_name Character
 @export var fire_fighter_back: CompressedTexture2D
 @export var fire_fighter_left: CompressedTexture2D
 @export var fire_fighter_right: CompressedTexture2D
+const WATER_STREAM_SCENE = preload("uid://bdbmb8kp484qe")
 
 
 var max_speed:=300.0
@@ -13,7 +14,7 @@ var min_speed:=100.0
 var hose: Line2D = null
 var hydrant_linkable : Hydrant = null
 var hydrant_linked : Hydrant = null
-
+var water_stream : WaterStream = null
 
 
 var move_target:Vector2 :
@@ -21,12 +22,15 @@ var move_target:Vector2 :
 		var target:= Vector2(clampf(value.x,30,1125),clampf(value.y,80,600))
 		if hose:
 			var offset:Vector2 = target - hydrant_linked.global_position #Vector from hyrdant to click clamped
-			target = hydrant_linked.global_position + offset.limit_length(hydrant_linked.radius) #limit length = min for vector => hydrant + min(distance between target & hydrant,end of circle)
+			target = hydrant_linked.global_position + offset.limit_length(hydrant_linked.radius) #limit length = min for vector => hydrant + min(offset,max hose range)
 		
 		move_target = target
 		change_direction_texture(move_target)
 		
-		
+var watering_target:Vector2 :
+	set(value):
+		var offset:Vector2 = value - global_position #Vector from character to click
+		watering_target = global_position + offset.limit_length(hydrant_linked.pressure) #limit length = min for vector => character + min(offset,max water range)
 		
 var speed:=300.0:
 	set(value):
@@ -47,11 +51,14 @@ func _process(delta: float) -> void:
 		move_target =  get_global_mouse_position()
 	speed = (move_target-global_position).length() #to-do :  clamp & lerp & check if to close to avoid unused math?
 	global_position = global_position.move_toward(move_target,speed*delta)
+	
 	if hose:
 		hose.set_point_position(1,global_position)
-
-	
-
+		
+	if Input.is_action_pressed("Watering") && hydrant_linked:
+		watering_target = get_global_mouse_position()
+		water_stream.update_stream(global_position,watering_target)
+		
 	
 func change_direction_texture(target:Vector2):
 	#Set the "look at" animation by changing the texture of the sprite
@@ -78,6 +85,13 @@ func hydrant_overlap(hydrant:Hydrant,can_connect:bool):
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("OnOffAttach"):
 		hydrant_linker()
+	if event.is_action_pressed("Watering") and hydrant_linked:
+		water_stream = WATER_STREAM_SCENE.instantiate()
+		add_child(water_stream)
+	elif event.is_action_released("Watering") and water_stream:
+		water_stream.free()
+		water_stream = null
+	
 		
 func hydrant_linker():
 	if hydrant_linkable:
