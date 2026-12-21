@@ -26,6 +26,8 @@ position = Vector2(277, 211)
 
 [node name="Hydrant2" parent="." unique_id=1558473474 instance=ExtResource("7_eue43")]
 position = Vector2(938, 278)
+radius = 300.0
+pressure = 160.0
 
 [node name="Fire1" parent="." unique_id=529151201 instance=ExtResource("8_cf1t6")]
 position = Vector2(629, 452)
