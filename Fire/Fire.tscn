@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dwrvdnxfrbtj5"]
+
+[ext_resource type="Script" uid="uid://b1limeijq6aky" path="res://Fire/fire.gd" id="1_2qkn5"]
+[ext_resource type="Texture2D" uid="uid://cfflw00lmmf1h" path="res://Fire/Assets/Fire02.png" id="1_wnklm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 138.0
+height = 394.0
+
+[node name="Fire" type="Area2D" unique_id=529151201 groups=["Fire"]]
+script = ExtResource("1_2qkn5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1366119448]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=227244192]
+texture = ExtResource("1_wnklm")

@@ -7,7 +7,7 @@ radius = 31.016125
 
 [sub_resource type="Gradient" id="Gradient_wgjdi"]
 offsets = PackedFloat32Array(0.060240965, 0.15060242, 0.27710843, 0.36144578, 0.45180723, 0.5301205, 0.6987952)
-colors = PackedColorArray(0, 0.34509805, 0.627451, 1, 0, 0.49411765, 0.88235295, 1, 0, 0.34509805, 0.627451, 1, 4.1392446e-05, 0.49352127, 0.88060856, 1, 0, 0.34509805, 0.627451, 1, 0, 0.49411765, 0.88235295, 1, 1, 1, 1, 0)
+colors = PackedColorArray(0, 0.34509805, 0.627451, 0.60784316, 0, 0.49411765, 0.88235295, 0.60784316, 0, 0.34509805, 0.627451, 0.60784316, 0, 0.49411765, 0.88235295, 0.60784316, 0, 0.34509805, 0.627451, 0.60784316, 0, 0.49411765, 0.88235295, 0.60784316, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_yf5fn"]
 gradient = SubResource("Gradient_wgjdi")
@@ -15,9 +15,9 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="Gradient" id="Gradient_rsbjp"]
-colors = PackedColorArray(0, 0.49411765, 0.88235295, 1, 0, 0.34509805, 0.627451, 1)
+colors = PackedColorArray(0, 0.49411765, 0.88235295, 0.78431374, 0, 0.34509805, 0.627451, 0.78431374)
 
-[node name="Area2D" type="Area2D" unique_id=1007577068]
+[node name="WaterStream" type="Area2D" unique_id=1007577068]
 script = ExtResource("1_4jf8j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2141226415]
