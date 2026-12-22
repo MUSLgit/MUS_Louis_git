@@ -5,8 +5,8 @@ const FIRE_SCENE = preload("uid://dwrvdnxfrbtj5")
 var spawn_deltatime:=3.0
 var spawn_timer:=0.0
 var start_fire_count:=3
-var min_spawntime:=10.0
-var max_spawntime:=30.0
+var min_spawntime:=3.0
+var max_spawntime:=5.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for i in start_fire_count:
@@ -22,8 +22,7 @@ func _process(delta: float) -> void:
 			var random_position:= generate_position()
 			generate_fire(random_position)
 			spawn_timer=0.0
-	else:
-		spawn_deltatime = randf_range(min_spawntime,max_spawntime)
+			spawn_deltatime = randf_range(min_spawntime,max_spawntime)
 
 
 func generate_fire(spawn_position:Vector2):
@@ -39,7 +38,7 @@ func generate_position(avoid_player:=true)->Vector2:
 		var x: float = randf_range(viewport_rectangle.position.x + margin, viewport_rectangle.end.x - margin)
 		var y: float = randf_range(viewport_rectangle.position.y + margin, viewport_rectangle.end.y - margin)
 		fire_position=  Vector2(x, y)
-		if fire_position.distance_to(character.global_position)>=100.0 or not avoid_player:
+		if fire_position.distance_to(character.global_position)>=150.0 or not avoid_player:
 			break
 	return fire_position
 	
