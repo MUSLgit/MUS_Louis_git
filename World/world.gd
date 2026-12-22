@@ -1,11 +1,39 @@
 extends Node2D
 
-
+@onready var character: Character = $Character
+const FIRE_SCENE = preload("uid://dwrvdnxfrbtj5")
+var spawn_deltatime:=3.0
+var spawn_timer:=0.0
+var start_fire_count:=3
+var min_spawntime:=10.0
+var max_spawntime:=30.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	for i in start_fire_count:
+		var random_position:= generate_position()
+		generate_fire(random_position)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if spawn_deltatime:
+		spawn_timer+=delta
+		if spawn_timer>=spawn_deltatime:
+			var random_position:= generate_position()
+			generate_fire(random_position)
+			spawn_timer=0.0
+	else:
+		spawn_deltatime = randf_range(min_spawntime,max_spawntime)
+
+
+func generate_fire(spawn_position:Vector2):
+	var fire: Fire = FIRE_SCENE.instantiate()
+	fire.global_position = spawn_position
+	add_child(fire)
+	
+func generate_position()->Vector2:
+	var viewport_rectangle: Rect2 = get_viewport_rect()
+	var margin:= 50.0
+	var x: float = randf_range(viewport_rectangle.position.x + margin, viewport_rectangle.end.x - margin)
+	var y: float = randf_range(viewport_rectangle.position.y + margin, viewport_rectangle.end.y - margin)
+	return Vector2(x, y)

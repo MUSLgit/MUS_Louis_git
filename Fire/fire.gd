@@ -4,11 +4,15 @@ class_name Fire
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
+
+signal burn(active:bool,damage:float)
+var burning_damage:= 25.0
+
 var is_watered:= false
 var min_scale:= 0.2
 var max_scale:= 0.6
 var change_over_anim:bool
-var extinction_speed:=Vector2.ONE*0.05
+var extinction_speed:=Vector2.ONE*0.15
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	area_entered.connect(area_start_overlap)
@@ -50,8 +54,12 @@ func area_start_overlap(area: Area2D):
 	# Signal the collided objectID
 	if area is WaterStream: 
 			is_watered = true
+	if area is Character:
+		burn.emit(true,burning_damage)
 
 func area_stop_overlap(area: Area2D):
 	# Signal the collided objectID
 	if area is WaterStream:
 		is_watered = false
+	if area is Character:
+		burn.emit(false,burning_damage)

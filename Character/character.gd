@@ -15,6 +15,11 @@ var hose: Line2D = null
 var hydrant_linkable : Hydrant = null
 var hydrant_linked : Hydrant = null
 var water_stream : WaterStream = null
+var max_health:= 100.0
+
+var health:= 100.0:
+	set(value):
+		health = clampf(value,0,max_health)
 
 
 var move_target:Vector2 :
@@ -119,4 +124,3 @@ func create_hose(hydrant_position,character_position):
 	#hose.z_index = 0
 	
 	add_child(hose)
-	
