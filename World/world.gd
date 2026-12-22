@@ -16,13 +16,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if spawn_deltatime:
-		spawn_timer+=delta
-		if spawn_timer>=spawn_deltatime:
-			var random_position:= generate_position()
-			generate_fire(random_position)
-			spawn_timer=0.0
-			spawn_deltatime = randf_range(min_spawntime,max_spawntime)
+	spawn_timer+=delta
+	if spawn_timer>=spawn_deltatime:
+		var random_position:= generate_position()
+		generate_fire(random_position)
+		spawn_timer=0.0
+		spawn_deltatime = randf_range(min_spawntime,max_spawntime)
 
 
 func generate_fire(spawn_position:Vector2):
