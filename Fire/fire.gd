@@ -13,6 +13,10 @@ var min_scale:= 0.2
 var max_scale:= 0.6
 var change_over_anim:bool
 var extinction_speed:=Vector2.ONE*0.15
+
+var fade_progress:=0.0
+var fade_speed:=1.0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	area_entered.connect(area_start_overlap)
@@ -45,10 +49,13 @@ func animate_flame(delta):
 			change_over_anim = true
 
 func reduce_fire(delta):
-	scale = scale-extinction_speed*delta
 	if scale<Vector2.ONE*min_scale:
-		queue_free() #can't free cause target to signal emittion -> crash -> queue-free()
-
+		fade_progress+=delta*fade_speed
+		modulate.a = lerp(1.0, 0.0, ease(fade_progress,0.5))
+		if modulate.a<0.2:
+			queue_free() #can't free cause target to signal emittion -> crash -> queue-free()
+	else:
+		scale = scale-extinction_speed*delta
 
 func area_start_overlap(area: Area2D):
 	# Signal the collided objectID
