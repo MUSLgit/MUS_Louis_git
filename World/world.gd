@@ -31,9 +31,15 @@ func generate_fire(spawn_position:Vector2):
 	fire.global_position = spawn_position
 	add_child(fire)
 	
-func generate_position()->Vector2:
+func generate_position(avoid_player:=true)->Vector2:
 	var viewport_rectangle: Rect2 = get_viewport_rect()
 	var margin:= 50.0
-	var x: float = randf_range(viewport_rectangle.position.x + margin, viewport_rectangle.end.x - margin)
-	var y: float = randf_range(viewport_rectangle.position.y + margin, viewport_rectangle.end.y - margin)
-	return Vector2(x, y)
+	var fire_position:=  Vector2(0.0, 0.0)
+	while true:
+		var x: float = randf_range(viewport_rectangle.position.x + margin, viewport_rectangle.end.x - margin)
+		var y: float = randf_range(viewport_rectangle.position.y + margin, viewport_rectangle.end.y - margin)
+		fire_position=  Vector2(x, y)
+		if fire_position.distance_to(character.global_position)>=100.0 or not avoid_player:
+			break
+	return fire_position
+	
