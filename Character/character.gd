@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 	if hose:
 		hose.set_point_position(1,global_position)
 		
-	if Input.is_action_pressed("Watering") && hydrant_linked:
+	if is_instance_valid(water_stream) && Input.is_action_pressed("Watering"): #Need to check instance first otherwise will crash because update.stream is not created yet
 		watering_target = get_global_mouse_position()
 		water_stream.update_stream(global_position,watering_target)
 		
