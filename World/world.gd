@@ -7,6 +7,8 @@ var spawn_timer:=0.0
 var start_fire_count:=3
 var min_spawntime:=3.0
 var max_spawntime:=5.0
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for i in start_fire_count:
@@ -28,6 +30,8 @@ func generate_fire(spawn_position:Vector2):
 	var fire: Fire = FIRE_SCENE.instantiate()
 	fire.global_position = spawn_position
 	add_child(fire)
+	fire.burn.connect(character.damage_over_time_setter)
+	
 	
 func generate_position(avoid_player:=true)->Vector2:
 	var viewport_rectangle: Rect2 = get_viewport_rect()

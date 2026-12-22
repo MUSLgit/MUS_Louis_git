@@ -5,8 +5,8 @@ class_name Fire
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 
-signal burn(active:bool,damage:float)
-var burning_damage:= 25.0
+signal burn(active:int,damage:float)
+var burning_damage:= 25
 
 var is_watered:= false
 var min_scale:= 0.2
@@ -15,7 +15,7 @@ var change_over_anim:bool
 var extinction_speed:=Vector2.ONE*0.15
 
 var fade_progress:=0.0
-var fade_speed:=1.0
+var fade_time:=0.5 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -50,23 +50,24 @@ func animate_flame(delta):
 
 func reduce_fire(delta):
 	if scale<Vector2.ONE*min_scale:
-		fade_progress+=delta*fade_speed
-		modulate.a = lerp(1.0, 0.0, ease(fade_progress,0.5))
-		if modulate.a<0.2:
-			queue_free() #can't free cause target to signal emittion -> crash -> queue-free()
+		fade_progress+=delta/fade_time
+		modulate.a = lerp(1.0, 0.2, ease(min(1,fade_progress),0.5))
 	else:
 		scale = scale-extinction_speed*delta
+	if fade_progress>=fade_time:
+		queue_free() #can't free cause target to signal emittion -> crash -> queue-free()
+	
 
 func area_start_overlap(area: Area2D):
 	# Signal the collided objectID
 	if area is WaterStream: 
 			is_watered = true
 	if area is Character:
-		burn.emit(true,burning_damage)
+		burn.emit(1,burning_damage)
 
 func area_stop_overlap(area: Area2D):
 	# Signal the collided objectID
 	if area is WaterStream:
 		is_watered = false
 	if area is Character:
-		burn.emit(false,burning_damage)
+		burn.emit(-1,burning_damage)

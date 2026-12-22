@@ -16,6 +16,8 @@ var hydrant_linkable : Hydrant = null
 var hydrant_linked : Hydrant = null
 var water_stream : WaterStream = null
 var max_health:= 100.0
+var damage_taken_trough_time:=0.0
+var number_of_damage_sources:=0
 
 var health:= 100.0:
 	set(value):
@@ -67,6 +69,8 @@ func _process(delta: float) -> void:
 		watering_target = get_global_mouse_position()
 		water_stream.update_stream(global_position,watering_target)
 		
+	if number_of_damage_sources>0:#||health!=max_health:
+		update_health(delta)
 	
 func change_direction_texture(target:Vector2):
 	#Set the "look at" animation by changing the texture of the sprite
@@ -122,5 +126,12 @@ func create_hose(hydrant_position,character_position):
 	hose.default_color = Color.DARK_KHAKI
 	hose.top_level = true
 	#hose.z_index = 0
-	
 	add_child(hose)
+
+func damage_over_time_setter(damage:float,active:int):
+	number_of_damage_sources+= active
+	damage_taken_trough_time+= damage*active
+	
+		
+func update_health(delta:float):
+	health -= damage_taken_trough_time*delta
