@@ -35,3 +35,45 @@ fill_mode = 6
 texture_under = SubResource("PlaceholderTexture2D_wncx7")
 texture_progress = SubResource("GradientTexture2D_egonr")
 tint_under = Color(0, 0, 0, 0.3137255)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1151167179]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 107.0
+offset_bottom = 59.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1988562253]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1591707681]
+layout_mode = 2
+
+[node name="ScoreLabelTitle" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=204747080]
+layout_mode = 2
+text = " Score : "
+vertical_alignment = 1
+uppercase = true
+
+[node name="ScoreLabel" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=2073326811]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=2094519732]
+layout_mode = 2
+
+[node name="FireLabelTitle" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=92157871]
+z_index = 1
+layout_mode = 2
+text = " Fire : "
+vertical_alignment = 1
+uppercase = true
+
+[node name="FireLabel" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1093289925]
+z_index = 1
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1

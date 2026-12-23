@@ -7,7 +7,15 @@ var spawn_timer:=0.0
 var start_fire_count:=3
 var min_spawntime:=3.0
 var max_spawntime:=5.0
+var fire_count:=0:
+	set(value):
+		HUD.update_hud_fire_count(value)
+		fire_count=value
 
+var score:=0:
+	set(value):
+		HUD.update_hud_score(value)
+		score=value
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -31,7 +39,8 @@ func generate_fire(spawn_position:Vector2):
 	fire.global_position = spawn_position
 	add_child(fire)
 	fire.burn.connect(character.damage_over_time_setter)
-	
+	fire.fire_extinguish.connect(update_score)
+	fire_count+=1
 	
 func generate_position(avoid_player:=true)->Vector2:
 	var viewport_rectangle: Rect2 = get_viewport_rect()
@@ -45,3 +54,6 @@ func generate_position(avoid_player:=true)->Vector2:
 			break
 	return fire_position
 	
+func update_score():
+	score+=1
+	fire_count-=1

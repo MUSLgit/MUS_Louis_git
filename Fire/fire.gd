@@ -4,7 +4,7 @@ class_name Fire
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
-
+signal fire_extinguish
 signal burn(active:int,damage:float)
 var burning_damage:= 25
 
@@ -55,6 +55,7 @@ func reduce_fire(delta):
 	else:
 		scale = scale-extinction_speed*delta
 	if fade_progress>=fade_time:
+		fire_extinguish.emit()
 		queue_free() #can't free cause target to signal emittion -> crash -> queue-free()
 	
 
