@@ -14,14 +14,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -96.0
-offset_top = -33.0
-offset_right = 95.0
-offset_bottom = 33.0
+offset_left = -50.0
+offset_top = -45.0
+offset_right = 50.0
+offset_bottom = 45.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
-size_flags_vertical = 3
+size_flags_horizontal = 4
+size_flags_vertical = 6
 
 [node name="StartButton" type="Button" parent="VBoxContainer" unique_id=2013129177]
 unique_name_in_owner = true
@@ -30,6 +31,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "START"
+
+[node name="DifficultyOptionButton" type="OptionButton" parent="VBoxContainer" unique_id=892659732]
+custom_minimum_size = Vector2(100, 20)
+custom_maximum_size = Vector2(100, 20)
+layout_mode = 2
+fit_to_longest_item = false
 
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=425806582]
 unique_name_in_owner = true

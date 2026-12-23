@@ -1,23 +1,24 @@
 extends CanvasLayer
 #Global Scene, must be hidden in menues
 
-
+@export var main_scene: PackedScene
 @onready var health_bar: TextureProgressBar = $HealthTextureProgressBar
 @onready var fire_label: Label = %FireLabel
 @onready var score_label: Label = %ScoreLabel
 @onready var pause_button: Button = $PauseButton
 @onready var menu_button: Button = $MenuButton
-@export var main_scene: PackedScene
 @onready var game_over_label: Label = $GameOverLabel
 @onready var pain_sprite: Sprite2D = $PainSprite2D
 
-
+enum difficulty_names {EASY,MEDIUM,HARD}
+var difficulty:int = difficulty_names.EASY
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pause_button.pressed.connect(pause_button_down)
 	menu_button.pressed.connect(menu_button_down)
 	menu_button.hide()
 	game_over_label.hide()
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
