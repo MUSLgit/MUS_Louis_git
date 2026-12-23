@@ -16,6 +16,7 @@ width = 400
 height = 20
 
 [node name="HUD" type="CanvasLayer" unique_id=571964750]
+process_mode = 3
 script = ExtResource("1_egonr")
 
 [node name="HealthTextureProgressBar" type="TextureProgressBar" parent="." unique_id=1408876606]
@@ -36,44 +37,60 @@ texture_under = SubResource("PlaceholderTexture2D_wncx7")
 texture_progress = SubResource("GradientTexture2D_egonr")
 tint_under = Color(0, 0, 0, 0.3137255)
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1151167179]
+[node name="ScorePanelContainer" type="PanelContainer" parent="." unique_id=1151167179]
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 107.0
 offset_bottom = 59.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1988562253]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScorePanelContainer" unique_id=1988562253]
 layout_mode = 2
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1591707681]
+[node name="HBoxContainer" type="HBoxContainer" parent="ScorePanelContainer/VBoxContainer" unique_id=1591707681]
 layout_mode = 2
 
-[node name="ScoreLabelTitle" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=204747080]
+[node name="ScoreLabelTitle" type="Label" parent="ScorePanelContainer/VBoxContainer/HBoxContainer" unique_id=204747080]
 layout_mode = 2
 text = " Score : "
 vertical_alignment = 1
 uppercase = true
 
-[node name="ScoreLabel" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=2073326811]
+[node name="ScoreLabel" type="Label" parent="ScorePanelContainer/VBoxContainer/HBoxContainer" unique_id=2073326811]
+unique_name_in_owner = true
 layout_mode = 2
 text = "0"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=2094519732]
+[node name="HBoxContainer2" type="HBoxContainer" parent="ScorePanelContainer/VBoxContainer" unique_id=2094519732]
 layout_mode = 2
 
-[node name="FireLabelTitle" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=92157871]
+[node name="FireLabelTitle" type="Label" parent="ScorePanelContainer/VBoxContainer/HBoxContainer2" unique_id=92157871]
 z_index = 1
 layout_mode = 2
 text = " Fire : "
 vertical_alignment = 1
 uppercase = true
 
-[node name="FireLabel" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1093289925]
+[node name="FireLabel" type="Label" parent="ScorePanelContainer/VBoxContainer/HBoxContainer2" unique_id=1093289925]
+unique_name_in_owner = true
 z_index = 1
 layout_mode = 2
 text = "0"
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="PauseButton" type="Button" parent="." unique_id=2111229964]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -107.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = 45.0
+grow_horizontal = 0
+focus_mode = 0
+shortcut_feedback = false
+shortcut_in_tooltip = false
+text = "Pause"
