@@ -18,7 +18,7 @@ var water_stream : WaterStream = null
 var max_health:= 100.0
 var damage_taken_trough_time:=0.0
 var number_of_damage_sources:=0
-
+@export var heal_value:=5.0
 var health:= 100.0:
 	set(value):
 		health = clampf(value,0,max_health)
@@ -73,8 +73,10 @@ func _process(delta: float) -> void:
 		watering_target = get_global_mouse_position()
 		water_stream.update_stream(global_position,watering_target)
 		
-	if number_of_damage_sources>0:#||health!=max_health:
+	if number_of_damage_sources>0:
 		update_health(delta)
+	elif HUD.difficulty==HUD.difficulty_names.EASY&&health!=max_health:
+		health += heal_value*delta
 	
 func change_direction_texture(target:Vector2):
 	#Set the "look at" animation by changing the texture of the sprite
@@ -131,7 +133,6 @@ func create_hose(hydrant_position,character_position):
 	hose.add_point(character_position)
 	hose.default_color = Color.DARK_KHAKI
 	hose.top_level = true
-	#hose.z_index = 0
 	add_child(hose)
 
 func damage_over_time_setter(active:int,damage:float):

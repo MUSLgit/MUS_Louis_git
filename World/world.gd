@@ -7,8 +7,8 @@ const WILDE_FIRE_SCENE = preload("uid://8emxrudgk4hy")
 var spawn_deltatime:=3.0
 var spawn_timer:=0.0
 var start_fire_count:=3
-var min_spawntime:=3.0
-var max_spawntime:=5.0
+var min_spawntime:=0.5
+var max_spawntime:=3.0
 @export var wilde_fire_change:=0.7
 var fire_count:=0:
 	set(value):

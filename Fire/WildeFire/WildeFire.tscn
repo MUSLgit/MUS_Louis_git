@@ -2,11 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://dwrvdnxfrbtj5" path="res://Fire/Fire.tscn" id="1_wrr1v"]
 [ext_resource type="Script" uid="uid://dpgq8tayt51c8" path="res://Fire/WildeFire/wilde_fire.gd" id="2_10gr3"]
-[ext_resource type="Texture2D" uid="uid://cj3wq2uclpmb6" path="res://Fire/Assets/Fire04.png" id="3_yrhmp"]
+[ext_resource type="Texture2D" uid="uid://d35yr7v8triix" path="res://Fire/Assets/Fire01.png" id="3_wrr1v"]
 
 [node name="WildeFire" unique_id=529151201 instance=ExtResource("1_wrr1v")]
 script = ExtResource("2_10gr3")
 speed = 100.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=227244192]
-texture = ExtResource("3_yrhmp")
+texture = ExtResource("3_wrr1v")
