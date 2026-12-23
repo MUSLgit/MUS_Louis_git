@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var fire_end_audio: AudioStreamPlayer = $FireEndAudio
 @onready var character: Character = $Character
 const FIRE_SCENE = preload("uid://dwrvdnxfrbtj5")
 var spawn_deltatime:=3.0
@@ -57,3 +58,4 @@ func generate_position(avoid_player:=true)->Vector2:
 func update_score():
 	score+=1
 	fire_count-=1
+	fire_end_audio.play()
