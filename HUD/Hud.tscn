@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://byhrndka8sh2y"]
+
+[ext_resource type="Script" uid="uid://ds610cyt2yl5q" path="res://HUD/hud.gd" id="1_egonr"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wncx7"]
+size = Vector2(400, 20)
+
+[sub_resource type="Gradient" id="Gradient_egonr"]
+offsets = PackedFloat32Array(0, 0.3, 0.4, 0.5, 0.6, 0.7, 1)
+colors = PackedColorArray(0.16078432, 0.5803922, 0, 1, 0.76370484, 0.531099, 0, 1, 0.7647059, 0.5294118, 0, 1, 0.9998048, 0.25549036, 0.24143952, 1, 0.7647059, 0.5294118, 0, 1, 0.7647059, 0.5294118, 0, 1, 0.16192135, 0.57914597, 0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_egonr"]
+gradient = SubResource("Gradient_egonr")
+width = 400
+height = 20
+
+[node name="HUD" type="CanvasLayer" unique_id=571964750]
+script = ExtResource("1_egonr")
+
+[node name="HealthTextureProgressBar" type="TextureProgressBar" parent="." unique_id=1408876606]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -33.0
+offset_right = 200.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+fill_mode = 6
+texture_under = SubResource("PlaceholderTexture2D_wncx7")
+texture_progress = SubResource("GradientTexture2D_egonr")
+tint_under = Color(0, 0, 0, 0.3137255)

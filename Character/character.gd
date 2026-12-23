@@ -22,6 +22,10 @@ var number_of_damage_sources:=0
 var health:= 100.0:
 	set(value):
 		health = clampf(value,0,max_health)
+		HUD.update_hud_health(health)
+		if value<= 0:
+			game_over()
+	
 
 
 var move_target:Vector2 :
@@ -52,7 +56,7 @@ func _ready() -> void:
 	
 	#at start need to be static before first input
 	move_target = global_position
-
+	HUD.update_hud_health(health)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
@@ -135,3 +139,8 @@ func damage_over_time_setter(damage:float,active:int):
 		
 func update_health(delta:float):
 	health -= damage_taken_trough_time*delta
+	
+
+func game_over():
+	#queue_free()
+	print("game Over")
