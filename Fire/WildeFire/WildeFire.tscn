@@ -10,3 +10,5 @@ speed = 100.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=227244192]
 texture = ExtResource("3_wrr1v")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." index="2" unique_id=691935209]
