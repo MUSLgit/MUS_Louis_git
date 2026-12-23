@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bdbmb8kp484qe"]
 
 [ext_resource type="Script" uid="uid://svgj1g4wpdig" path="res://WaterStream/water_stream.gd" id="1_4jf8j"]
-[ext_resource type="AudioStream" uid="uid://cyn3a525mxbd6" path="res://WaterStream/Assets/u_g4b6tnje0y-water-stream-512531.mp3" id="2_rsbjp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 31.016125
@@ -32,8 +31,3 @@ points = PackedVector2Array(0, 0, 4, 0)
 width = 3.5
 default_color = Color(0, 0.36078432, 0.5372549, 1)
 gradient = SubResource("Gradient_rsbjp")
-
-[node name="WaterStreamAudio" type="AudioStreamPlayer" parent="." unique_id=1076707083]
-stream = ExtResource("2_rsbjp")
-autoplay = true
-parameters/looping = true

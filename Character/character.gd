@@ -53,9 +53,10 @@ func _ready() -> void:
 	for hydrant in get_tree().get_nodes_in_group("Hydrants"):
 		hydrant.character_in_range.connect(hydrant_overlap)
 	sprite_2d.z_index = 1
-	move_target = global_position#at start need to be static before first input
+	
+	#at start need to be static before first input
+	move_target = global_position
 	HUD.update_hud_health(health)
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
