@@ -6,6 +6,7 @@
 
 [node name="WildeFire" unique_id=529151201 instance=ExtResource("1_wrr1v")]
 script = ExtResource("2_10gr3")
+speed = 100.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=227244192]
 texture = ExtResource("3_yrhmp")
