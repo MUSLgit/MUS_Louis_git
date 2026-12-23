@@ -9,6 +9,8 @@ extends CanvasLayer
 @onready var menu_button: Button = $MenuButton
 @export var main_scene: PackedScene
 @onready var game_over_label: Label = $GameOverLabel
+@onready var pain_sprite: Sprite2D = $PainSprite2D
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,7 +18,6 @@ func _ready() -> void:
 	menu_button.pressed.connect(menu_button_down)
 	menu_button.hide()
 	game_over_label.hide()
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -51,3 +52,8 @@ func restart():
 	show()
 	pause_button.show()
 	game_over_label.hide()
+	
+func is_in_pain(active:int): 
+	var pain_gradient: Gradient = pain_sprite.texture.gradient
+	pain_gradient.set_offset(0, clampf(1.0-1/float(active*2), 0.0, 0.6))
+	

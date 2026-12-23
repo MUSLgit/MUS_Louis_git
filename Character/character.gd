@@ -134,10 +134,10 @@ func create_hose(hydrant_position,character_position):
 	#hose.z_index = 0
 	add_child(hose)
 
-func damage_over_time_setter(damage:float,active:int):
+func damage_over_time_setter(active:int,damage:float):
 	number_of_damage_sources+= active
 	damage_taken_trough_time+= damage*active
-	
+	HUD.is_in_pain(active)
 		
 func update_health(delta:float):
 	health -= damage_taken_trough_time*delta
