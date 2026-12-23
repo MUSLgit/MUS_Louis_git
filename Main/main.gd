@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 	pass
 
 func start_new_lvl():
-	HUD.show()
+	HUD.restart()
 	get_tree().change_scene_to_packed(world)
 	
 func exit_game():

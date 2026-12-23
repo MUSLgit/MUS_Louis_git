@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0m4trcr42ful" path="res://Character/character.gd" id="1_vx5l7"]
 [ext_resource type="Texture2D" uid="uid://byy5uujpleldc" path="res://Character/Assets/FireFighterFront.png" id="2_ptld2"]
+[ext_resource type="AudioStream" uid="uid://bjqra8jgbxpyi" path="res://Character/Assets/freesound_community-086398_game-die-81356.mp3" id="3_vbi5m"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vbi5m"]
 radius = 25.0
@@ -16,3 +17,7 @@ shape = SubResource("CapsuleShape2D_vbi5m")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2128540426]
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_ptld2")
+
+[node name="EndGameAudio" type="AudioStreamPlayer" parent="." unique_id=729433896]
+process_mode = 3
+stream = ExtResource("3_vbi5m")

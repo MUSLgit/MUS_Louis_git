@@ -6,6 +6,7 @@ class_name Character
 @export var fire_fighter_back: CompressedTexture2D
 @export var fire_fighter_left: CompressedTexture2D
 @export var fire_fighter_right: CompressedTexture2D
+@onready var end_game_audio: AudioStreamPlayer = $EndGameAudio
 const WATER_STREAM_SCENE = preload("uid://bdbmb8kp484qe")
 
 
@@ -142,5 +143,6 @@ func update_health(delta:float):
 	
 
 func game_over():
-	#queue_free()
-	print("game Over")
+	end_game_audio.play()
+	hide()
+	HUD.end_game()

@@ -8,12 +8,14 @@ extends CanvasLayer
 @onready var pause_button: Button = $PauseButton
 @onready var menu_button: Button = $MenuButton
 @export var main_scene: PackedScene
+@onready var game_over_label: Label = $GameOverLabel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pause_button.pressed.connect(pause_button_down)
 	menu_button.pressed.connect(menu_button_down)
 	menu_button.hide()
+	game_over_label.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -28,7 +30,6 @@ func update_hud_fire_count(fire_count:int):
 	fire_label.text = str(fire_count)
 
 func pause_button_down(): #button must be on always mod (i've put the HUD on always) & focus must be None. otherwise space will pause too
-	print('pause pressed')
 	get_tree().paused = not get_tree().paused
 	if get_tree().paused:
 		pause_button.text = "Resume"
@@ -41,3 +42,12 @@ func menu_button_down():
 	pause_button_down()	
 	get_tree().change_scene_to_packed(main_scene) #feasible by to_file("string_path") too instead of @export
 	
+func end_game():
+	pause_button_down()
+	pause_button.hide()
+	game_over_label.show()
+	
+func restart():
+	show()
+	pause_button.show()
+	game_over_label.hide()
