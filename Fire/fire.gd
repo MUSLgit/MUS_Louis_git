@@ -3,6 +3,7 @@ class_name Fire
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var end_fire_audio: AudioStreamPlayer = $EndFireAudio
 
 signal fire_extinguish
 signal burn(active:int,damage:float)
@@ -21,6 +22,7 @@ var fade_time:=0.5
 func _ready() -> void:
 	area_entered.connect(area_start_overlap)
 	area_exited.connect(area_stop_overlap)
+	end_fire_audio.finished.connect(queue_free)
 	
 	#set a random scale at start
 	var start_scale = randf_range(min_scale,max_scale)
@@ -55,8 +57,8 @@ func reduce_fire(delta):
 	else:
 		scale = scale-extinction_speed*delta
 	if fade_progress>=fade_time:
-		fire_extinguish.emit()
-		queue_free() #can't free cause target to signal emittion -> crash -> queue-free()
+		end_fire()
+		
 	
 
 func area_start_overlap(area: Area2D):
@@ -72,3 +74,12 @@ func area_stop_overlap(area: Area2D):
 		is_watered = false
 	if area is Character:
 		burn.emit(-1,burning_damage)
+		
+func end_fire():
+	fire_extinguish.emit()
+	hide()
+	area_entered.disconnect(area_start_overlap)
+	area_exited.disconnect(area_stop_overlap)
+	is_watered = false
+	burn.emit(-1,burning_damage)
+	end_fire_audio.play()

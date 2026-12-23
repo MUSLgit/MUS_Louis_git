@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1limeijq6aky" path="res://Fire/fire.gd" id="1_2qkn5"]
 [ext_resource type="Texture2D" uid="uid://cfflw00lmmf1h" path="res://Fire/Assets/Fire02.png" id="1_wnklm"]
+[ext_resource type="AudioStream" uid="uid://dufadmk23mj2" path="res://Fire/Assets/freesound_community-water-drip-45622.mp3" id="3_qk8vh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
 radius = 138.0
@@ -16,3 +17,7 @@ shape = SubResource("CapsuleShape2D_g4v7s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=227244192]
 texture = ExtResource("1_wnklm")
+
+[node name="EndFireAudio" type="AudioStreamPlayer" parent="." unique_id=793244012]
+process_mode = 3
+stream = ExtResource("3_qk8vh")
