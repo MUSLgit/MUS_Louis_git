@@ -1,6 +1,40 @@
 [gd_scene format=3 uid="uid://dxxdn3h00rdrq"]
 
 [ext_resource type="Script" uid="uid://cfjd46ptdf7i3" path="res://Main/main.gd" id="1_lxy7q"]
+[ext_resource type="PackedScene" uid="uid://sccfa76kdpp0" path="res://World/World.tscn" id="2_83ytx"]
 
 [node name="Node" type="Node" unique_id=928136145]
+process_mode = 3
 script = ExtResource("1_lxy7q")
+world = ExtResource("2_83ytx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=288305095]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -33.0
+offset_right = 95.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 3
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=2013129177]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "START"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=425806582]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "EXIT"

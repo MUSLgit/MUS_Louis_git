@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://byhrndka8sh2y"]
 
 [ext_resource type="Script" uid="uid://ds610cyt2yl5q" path="res://HUD/hud.gd" id="1_egonr"]
+[ext_resource type="PackedScene" uid="uid://dxxdn3h00rdrq" path="res://Main/Main.tscn" id="2_xxcah"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wncx7"]
 size = Vector2(400, 20)
@@ -18,6 +19,7 @@ height = 20
 [node name="HUD" type="CanvasLayer" unique_id=571964750]
 process_mode = 3
 script = ExtResource("1_egonr")
+main_scene = ExtResource("2_xxcah")
 
 [node name="HealthTextureProgressBar" type="TextureProgressBar" parent="." unique_id=1408876606]
 anchors_preset = 7
@@ -31,7 +33,7 @@ offset_right = 200.0
 offset_bottom = -13.0
 grow_horizontal = 2
 grow_vertical = 0
-pivot_offset_ratio = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 1)
 fill_mode = 6
 texture_under = SubResource("PlaceholderTexture2D_wncx7")
 texture_progress = SubResource("GradientTexture2D_egonr")
@@ -90,7 +92,22 @@ offset_top = 9.0
 offset_right = -9.0
 offset_bottom = 45.0
 grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
 focus_mode = 0
-shortcut_feedback = false
-shortcut_in_tooltip = false
 text = "Pause"
+
+[node name="MenuButton" type="Button" parent="." unique_id=693995791]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = -18.0
+offset_right = 49.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+focus_mode = 0
+text = "Menu"
