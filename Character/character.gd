@@ -9,7 +9,6 @@ class_name Character
 @onready var end_game_audio: AudioStreamPlayer = $EndGameAudio
 const WATER_STREAM_SCENE = preload("uid://bdbmb8kp484qe")
 
-
 var max_speed:=300.0
 var min_speed:=100.0
 var hose: Line2D = null
@@ -115,10 +114,12 @@ func hydrant_linker():
 		hydrant_linked = hydrant_linkable
 		if not hose:
 			create_hose(hydrant_linked.global_position,global_position)
+			hydrant_linked.connect_to_character()
 		elif hose.get_point_position(0)==hydrant_linked.global_position:
 			#hose.queue_free()
 			hose.free()
 			hose = null
+			hydrant_linked.disconnect_to_character()
 			hydrant_linked = null
 		else :
 			return

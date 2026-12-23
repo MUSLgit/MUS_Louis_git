@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cmc32hn5y7ck2" path="res://Hydrant/hydrant.gd" id="1_1hr3h"]
 [ext_resource type="Texture2D" uid="uid://c4s4j1657aakr" path="res://Hydrant/Assets/hydrant.png" id="2_h827s"]
+[ext_resource type="AudioStream" uid="uid://k3bhu1bg3qjl" path="res://Hydrant/Assets/cartoon_music-water-bubbling-513002.mp3" id="3_g5j2k"]
+[ext_resource type="AudioStream" uid="uid://de7wwd2q57qdu" path="res://Hydrant/Assets/chrysalyn-rusty-car-door-creak-sound-effect-vintage-vehicle-door-open-577604.mp3" id="4_yjtst"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
 radius = 95.0
@@ -17,3 +19,10 @@ shape = SubResource("CapsuleShape2D_yf5fn")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1215481748]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_h827s")
+
+[node name="ConnectAudio" type="AudioStreamPlayer" parent="." unique_id=288130263]
+stream = ExtResource("3_g5j2k")
+
+[node name="DisconnectAudio" type="AudioStreamPlayer" parent="." unique_id=878484182]
+stream = ExtResource("4_yjtst")
+volume_db = -10.0

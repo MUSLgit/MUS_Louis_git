@@ -35,5 +35,6 @@ gradient = SubResource("Gradient_rsbjp")
 
 [node name="WateringAudio" type="AudioStreamPlayer" parent="." unique_id=20618159]
 stream = ExtResource("2_rsbjp")
+volume_db = -5.0
 autoplay = true
 parameters/looping = true
