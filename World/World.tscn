@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c1eoh4upoe283" path="res://Character/Assets/FireFighterLeft.png" id="5_cf1t6"]
 [ext_resource type="Texture2D" uid="uid://c651ig4n4tmia" path="res://Character/Assets/FireFighterRight.png" id="6_4sj48"]
 [ext_resource type="PackedScene" uid="uid://dh1q4avpcd3jr" path="res://Hydrant/Hydrant.tscn" id="7_eue43"]
+[ext_resource type="AudioStream" uid="uid://cruk2w1c5hyi2" path="res://World/Assets/soundreality-fire-crackling-528620.mp3" id="9_4sj48"]
 
 [node name="World" type="Sprite2D" unique_id=650825636]
 texture = ExtResource("2_il6x7")
@@ -44,3 +45,8 @@ pressure = 160.0
 position = Vector2(855, 559)
 radius = 300.0
 pressure = 160.0
+
+[node name="AmbiantAudio" type="AudioStreamPlayer" parent="." unique_id=1969563522]
+stream = ExtResource("9_4sj48")
+autoplay = true
+parameters/looping = true
