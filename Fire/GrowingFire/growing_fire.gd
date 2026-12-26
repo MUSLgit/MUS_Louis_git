@@ -6,5 +6,6 @@ var growing_speed:=Vector2(0.05,0.05)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super(delta)
-	scale=scale+delta*growing_speed
+	if not is_watered:
+		scale=scale+delta*growing_speed
 	
