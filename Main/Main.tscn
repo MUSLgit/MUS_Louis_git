@@ -2,11 +2,41 @@
 
 [ext_resource type="Script" uid="uid://cfjd46ptdf7i3" path="res://Main/main.gd" id="1_lxy7q"]
 [ext_resource type="PackedScene" uid="uid://sccfa76kdpp0" path="res://World/World.tscn" id="2_83ytx"]
+[ext_resource type="Texture2D" uid="uid://d35yr7v8triix" path="res://Fire/Assets/Fire01.png" id="3_6aewd"]
+[ext_resource type="Texture2D" uid="uid://cfflw00lmmf1h" path="res://Fire/Assets/Fire02.png" id="4_u2i7p"]
+[ext_resource type="Texture2D" uid="uid://cj3wq2uclpmb6" path="res://Fire/Assets/Fire04.png" id="5_hh5pf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6aewd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_u2i7p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hh5pf")
+}],
+"loop": 1,
+"name": &"Menu",
+"speed": 0.5
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qg80j"]
+font_size = 50
+shadow_size = 13
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="Node" type="Node" unique_id=928136145]
 process_mode = 3
 script = ExtResource("1_lxy7q")
 world = ExtResource("2_83ytx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1747631463]
+position = Vector2(576, 325)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"Menu"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=288305095]
 anchors_preset = 8
@@ -45,3 +75,18 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "EXIT"
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1066484819]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.29900002
+anchor_right = 0.5
+anchor_bottom = 0.29900002
+offset_left = -143.0
+offset_top = -32.752014
+offset_right = 143.0
+offset_bottom = 36.247986
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Onion Fire"
+label_settings = SubResource("LabelSettings_qg80j")
+horizontal_alignment = 1

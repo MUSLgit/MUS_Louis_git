@@ -5,6 +5,7 @@ extends Node
 @onready var quit_button: Button = %QuitButton
 @export var world: PackedScene
 @onready var difficulty_option_button: OptionButton = $VBoxContainer/DifficultyOptionButton
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 
 
@@ -18,10 +19,7 @@ func _ready() -> void:
 	for key in HUD.difficulty_names.keys():
 		difficulty_option_button.add_item(key)
 	difficulty_option_button.item_selected.connect(set_difficulty)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	animated_sprite_2d.play("Menu")
 
 func start_new_lvl():
 	HUD.restart()
