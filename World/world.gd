@@ -4,6 +4,7 @@ extends Node2D
 @onready var character: Character = $Character
 const FIRE_SCENE = preload("uid://dwrvdnxfrbtj5")
 const WILDE_FIRE_SCENE = preload("uid://8emxrudgk4hy")
+const GROWING_FIRE_SCENE = preload("uid://dhe68sj2tkmw8")
 var spawn_deltatime:=3.0
 var spawn_timer:=0.0
 var start_fire_count:=3
@@ -38,11 +39,21 @@ func _process(delta: float) -> void:
 
 func generate_fire(spawn_position:Vector2):
 	var fire: Fire
-	var iswilde:bool=randf()<wilde_fire_change
-	if HUD.difficulty == HUD.difficulty_names.HARD && iswilde:
-		fire = WILDE_FIRE_SCENE.instantiate()
-	else:
-		fire = FIRE_SCENE.instantiate()
+	var is_advanced:bool=randf()<wilde_fire_change
+	match HUD.difficulty:
+		HUD.difficulty_names.HARD:
+			if is_advanced:
+				fire = WILDE_FIRE_SCENE.instantiate()
+			else:
+				fire = GROWING_FIRE_SCENE.instantiate()
+		HUD.difficulty_names.MEDIUM:
+			if is_advanced:
+				fire = GROWING_FIRE_SCENE.instantiate()
+			else:
+				fire = FIRE_SCENE.instantiate()
+		HUD.difficulty_names.EASY:
+			fire = FIRE_SCENE.instantiate()
+
 		
 	fire.global_position = spawn_position
 	add_child(fire)

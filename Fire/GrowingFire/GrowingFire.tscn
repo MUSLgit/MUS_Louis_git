@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dhe68sj2tkmw8"]
+
+[ext_resource type="PackedScene" uid="uid://dwrvdnxfrbtj5" path="res://Fire/Fire.tscn" id="1_lwbkc"]
+[ext_resource type="Script" uid="uid://bysrhdj83d5cb" path="res://Fire/GrowingFire/growing_fire.gd" id="2_pwwhf"]
+[ext_resource type="Texture2D" uid="uid://cj3wq2uclpmb6" path="res://Fire/Assets/Fire04.png" id="3_okl6e"]
+
+[node name="GrowingFire" unique_id=529151201 instance=ExtResource("1_lwbkc")]
+script = ExtResource("2_pwwhf")
+
+[node name="Sprite2D" parent="." index="1" unique_id=227244192]
+texture = ExtResource("3_okl6e")
