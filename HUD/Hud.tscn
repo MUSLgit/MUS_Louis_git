@@ -5,7 +5,7 @@
 
 [sub_resource type="Gradient" id="Gradient_xxcah"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0.7, 1)
+offsets = PackedFloat32Array(0.8, 1)
 colors = PackedColorArray(0, 0, 0, 0, 1, 0.1764706, 0, 0.3137255)
 metadata/_snap_enabled = true
 

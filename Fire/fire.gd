@@ -6,38 +6,31 @@ class_name Fire
 
 signal fire_extinguish
 signal burn(active:int,damage:float)
-var burning_damage:= 25
 
+var burning_damage:= 25
 var is_watered:= false
 var min_scale:= 0.2
 var max_scale:= 0.6
 var change_over_anim:bool
 var extinction_speed:=Vector2.ONE*0.15
-
 var fade_progress:=0.0
 var fade_time:=0.5 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#connect signals
 	area_entered.connect(area_start_overlap)
 	area_exited.connect(area_stop_overlap)
-	
-	#set a random scale at start
+	#setup a random size & rotation at start
 	var start_scale = randf_range(min_scale,max_scale)
-	scale = Vector2(start_scale,start_scale) # Replace with function body.
-	#set a random start rotation
+	scale = Vector2(start_scale,start_scale)
 	rotate(PI/16*randf())
-	
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	animate_flame(delta)
-	
 	if is_watered:
 		reduce_fire(delta)
-	
 
-
+#roll left and right
 func animate_flame(delta):
 	if change_over_anim:
 		rotate(PI/8*delta)
@@ -48,6 +41,7 @@ func animate_flame(delta):
 		if rotation<-PI/16:
 			change_over_anim = true
 
+# first reduce size, then vansih (opacity decreases) and finally get destroyed 
 func reduce_fire(delta):
 	if scale<Vector2.ONE*min_scale:
 		fade_progress+=delta/fade_time
@@ -56,18 +50,17 @@ func reduce_fire(delta):
 		scale = scale-extinction_speed*delta
 	if fade_progress>=fade_time:
 		fire_extinguish.emit()
-		queue_free() #can't free cause target to signal emittion -> crash -> queue-free()
-	
+		queue_free()
 
+#link to signal check if is watered or burn (signal) character
 func area_start_overlap(area: Area2D):
-	# Signal the collided objectID
 	if area is WaterStream: 
 			is_watered = true
 	if area is Character:
 		burn.emit(1,burning_damage)
 
+#link to signal check if is watered or burn (signal) character
 func area_stop_overlap(area: Area2D):
-	# Signal the collided objectID
 	if area is WaterStream:
 		is_watered = false
 	if area is Character:

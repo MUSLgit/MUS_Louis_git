@@ -1,21 +1,16 @@
 extends Node
 
-
 @onready var start_button: Button = %StartButton
 @onready var quit_button: Button = %QuitButton
-@export var world: PackedScene
 @onready var difficulty_option_button: OptionButton = $VBoxContainer/DifficultyOptionButton
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@export var world: PackedScene
 
-
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	start_button.button_down.connect(start_new_lvl) #no () otherwise connect will wait for an argument?
+	start_button.button_down.connect(start_new_lvl)
 	quit_button.button_down.connect(exit_game)
 	HUD.hide()
-	
+	#setup difficutly button texts possibilities 
 	for key in HUD.difficulty_names.keys():
 		difficulty_option_button.add_item(key)
 	difficulty_option_button.item_selected.connect(set_difficulty)
